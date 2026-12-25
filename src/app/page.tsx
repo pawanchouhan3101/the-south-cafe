@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Cursor } from "@/components/ui/Cursor";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
+import { Intro } from "@/components/sections/Intro";
+import { KitchenReel } from "@/components/sections/KitchenReel";
 import { Showcase } from "@/components/sections/Showcase";
 import { Menu } from "@/components/sections/Menu";
 import { DosaExperience } from "@/components/sections/DosaExperience";
@@ -26,8 +28,10 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <Intro />
         <Showcase />
         <Menu />
+        <KitchenReel />
         <DosaExperience />
         <Ambience />
         <WhyUs />

@@ -20,7 +20,7 @@ export function Faq() {
 
         <div className="divide-y divide-line border-y border-line">
           {FAQS.map(({ q, a }, i) => (
-            <details key={q} className="group py-6" open={i === 0}>
+            <details key={q} data-reveal style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties} className="group py-6" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="font-display text-xl font-medium leading-snug tracking-[-0.01em] text-espresso transition-colors group-hover:text-orange md:text-2xl">
                   {q}

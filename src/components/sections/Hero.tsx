@@ -26,7 +26,7 @@ export function Hero() {
         scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
       });
       gsap.to("[data-hero-copy]", {
-        y: -70, autoAlpha: 0, ease: "none",
+        y: -70, scale: 0.94, autoAlpha: 0, ease: "none", transformOrigin: "left top",
         scrollTrigger: { trigger: root.current, start: "top top", end: "60% top", scrub: 0.5 },
       });
 

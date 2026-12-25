@@ -57,6 +57,26 @@ export function Showcase() {
           });
         });
       });
+
+      // Mobile: stacked chapters. Each photo opens out of a smaller rounded frame,
+      // drifts inside it, and the title letters rise, all scrubbed to the scroll.
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        gsap.utils.toArray<HTMLElement>("[data-panel]").forEach((p) => {
+          const frame = p.querySelector("[data-frame]");
+          gsap.fromTo(frame, { clipPath: "inset(12% 14% 12% 14% round 28px)" }, {
+            clipPath: "inset(0% 0% 0% 0% round 28px)", ease: "none",
+            scrollTrigger: { trigger: frame, start: "top 95%", end: "top 35%", scrub: 0.5 },
+          });
+          gsap.fromTo(p.querySelector("[data-img]"), { yPercent: -7, scale: 1.12 }, {
+            yPercent: 7, scale: 1, ease: "none",
+            scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: 0.5 },
+          });
+          gsap.from(p.querySelectorAll("[data-char]"), {
+            yPercent: 110, stagger: 0.03, ease: "expo.out", duration: 0.9,
+            scrollTrigger: { trigger: p, start: "top 82%", toggleActions: "play none none reverse" },
+          });
+        });
+      });
       return () => mm.revert();
     },
     { scope: root },

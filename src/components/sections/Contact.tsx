@@ -1,6 +1,9 @@
 "use client";
 
 import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { MapPin, Navigation, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { useNearViewport } from "@/lib/hooks";
@@ -8,18 +11,35 @@ import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { MagneticButton } from "@/components/ui/Magnetic";
 import { Eyebrow, FadeUp, RevealLines } from "@/components/ui/Reveal";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 export function Contact() {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapNear = useNearViewport(mapRef, "400px");
+  const head = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // the big "Come hungry." grows into place as the section arrives
+      gsap.fromTo(head.current, { scale: 0.8, opacity: 0.25 }, {
+        scale: 1, opacity: 1, ease: "none", transformOrigin: "left bottom",
+        scrollTrigger: { trigger: head.current, start: "top bottom", end: "top 35%", scrub: 0.6 },
+      });
+    },
+    { scope: head },
+  );
 
   return (
     <section id="visit" aria-labelledby="visit-title" className="relative bg-white px-5 pb-16 pt-24 text-espresso md:px-8 md:pt-36">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Visit Us</Eyebrow>
+        <div ref={head} className="will-change-transform">
         <RevealLines
           lines={[<>Come</>, <>hungry<span className="text-orange">.</span></>]}
           className="mt-5 font-display text-[clamp(3.6rem,15vw,13rem)] font-medium leading-[0.8] tracking-[-0.02em]"
         />
+        </div>
 
         <div className="mt-14 grid gap-10 md:grid-cols-[1fr_1.3fr] md:gap-14">
           <FadeUp className="flex flex-col gap-8">

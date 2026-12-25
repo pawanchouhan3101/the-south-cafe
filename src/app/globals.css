@@ -18,6 +18,22 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/*
+ * group-hover also fires on touch screens: there, the card that scrolls into
+ * the middle of the screen gets [data-inview] (set in SmoothScroll), so the
+ * same zooms, slides and colour changes play as you scroll instead of on hover.
+ */
+@custom-variant group-hover {
+  @media (hover: hover) {
+    &:is(:where(.group):hover *) {
+      @slot;
+    }
+  }
+  &:is(:where(.group)[data-inview] *) {
+    @slot;
+  }
+}
+
 :root {
   color-scheme: light;
 }

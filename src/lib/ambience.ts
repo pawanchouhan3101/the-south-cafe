@@ -23,7 +23,7 @@ export const AMBIENCE: AmbienceItem[] = [
   { title: "Cosy Corners", caption: "Rustic bamboo huts and quiet tables for two.",
     photo: "/ambience/cosy-corner.jpg", alt: "Cosy cafe table by a window with plants", representative: true },
   { title: "Fresh From The Kitchen", caption: "High-flame woks and hot tawas, all day.",
-    photo: "/ambience/kitchen-fire.jpg", alt: "Chef tossing a flaming wok", representative: true },
+    photo: "/ambience/kitchen-chef.jpg", alt: "Chef tossing a flaming wok", representative: true },
   { title: "Made For Big Groups", caption: "Students, families and the whole squad: there's room for everyone.",
     photo: "/ambience/group-dining.jpg", alt: "A large group dining together", representative: true },
 ];

@@ -6,6 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones hide/show the address bar while scrolling, which resizes the viewport.
+// Don't recalculate every trigger for that: it causes visible jumps mid-scroll.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 type ScrollTo = (target: string | number, opts?: { offset?: number }) => void;
 const ScrollCtx = createContext<ScrollTo>(() => {});
@@ -67,6 +70,36 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => io.observe(el));
     observeAll();
     // menu filtering adds new cards: watch for them
+    const mo = new MutationObserver(observeAll);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+
+  // Touch screens: the hover state of a card (.group) plays when it reaches the
+  // middle band of the screen, and resets when it leaves (see globals.css).
+  useEffect(() => {
+    const touch = window.matchMedia("(hover: none)");
+    if (!touch.matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.setAttribute("data-inview", "");
+          else e.target.removeAttribute("data-inview");
+        });
+      },
+      { rootMargin: "-38% 0px -38% 0px" },
+    );
+    const seen = new WeakSet<Element>();
+    const observeAll = () =>
+      document.querySelectorAll("main .group, footer .group").forEach((el) => {
+        if (seen.has(el)) return;
+        seen.add(el);
+        io.observe(el);
+      });
+    observeAll();
     const mo = new MutationObserver(observeAll);
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
